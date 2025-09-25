@@ -1,0 +1,92 @@
+Coach Catalyst - QA Assessment Bug Tracker and Improvement Recommendations
+
+BUG TRACKER SHEET
+=================
+
+Bug ID | Title | Severity | Priority | Status | Assigned To | Created Date | Expected Behavior | Actual Behavior | Steps to Reproduce | Devices Used | Screenshots | Additional Notes
+BR-001 | Phone number country code not dynamic | High | P2 | Open | TBD | 2024-01-XX | Country code dropdown should auto-select when +234 is entered | Country code doesn't respond, user can't enter complete phone number | 1. Navigate to Get the App section 2. Type +234 in phone field 3. Try to continue entering number | MacBook Pro/Chrome | N/A | Make country code dynamic
+BR-002 | Resend OTP feature not working | High | P1 | Open | TBD | 2024-01-XX | New OTP should be sent when Resend clicked | No new OTP sent | 1. Complete registration 2. Click Resend OTP 3. Check email | MacBook Pro/Chrome | N/A | Critical functionality
+BR-003 | Session handling prevents re-registration | High | P1 | Open | TBD | 2024-01-XX | User should be able to re-register with correct email | Cannot proceed with correct email after wrong attempt | 1. Start registration with wrong email 2. Go back and enter correct email 3. Try to proceed | MacBook Pro/Chrome | N/A | Must clear cache or use new browser
+BR-004 | Create folder link disappears on double click | Medium | P3 | Open | TBD | 2024-01-XX | Link should remain visible or show appropriate state | Link disappears when clicked twice | 1. Go to Resources page 2. Click Create folder twice | MacBook Pro/Chrome | N/A | UI state management issue
+BR-005 | Signout message persists during new signup | Low | P4 | Open | TBD | 2024-01-XX | Validation messages should be cleared | Signout message remains in nav bar | 1. Sign out 2. Start new signup 3. Observe nav bar | MacBook Pro/Chrome | N/A | UI cleanup issue
+BR-006 | File upload doesn't accept GIF/MPEG | High | P2 | Open | TBD | 2024-01-XX | Should accept GIF and MPEG as stated | Cannot upload these formats | 1. Go to resource folder 2. Try to upload GIF/MPEG | MacBook Pro/Chrome | N/A | Documentation vs reality mismatch
+BR-007 | Multiple ellipses can be opened simultaneously | Medium | P3 | Open | TBD | 2024-01-XX | Only one menu should be open at a time | Multiple menus open, clicking another doesn't close first | 1. Upload multiple files 2. Click ellipses on first file 3. Click ellipses on second file | MacBook Pro/Chrome | N/A | State management issue
+BR-008 | Client appears added before clicking Done | Medium | P3 | Open | TBD | 2024-01-XX | Client should only be added when Done is clicked | Client appears added immediately when selected | 1. Open manage client modal 2. Select client 3. Observe client appears added | MacBook Pro/Chrome | N/A | UI state issue
+BR-009 | Forgot password page lacks CSS | High | P2 | Open | TBD | 2024-01-XX | Page should have proper styling | Only HTML displayed without CSS | 1. Click Forgot password 2. Observe unstyled page | MacBook Pro/Chrome | N/A | Missing stylesheet
+BR-010 | Redundant error message for incorrect login | Low | P4 | Open | TBD | 2024-01-XX | Single clear error message | Duplicate error message displayed | 1. Login with wrong credentials 2. Observe error message | MacBook Pro/Chrome | N/A | Message duplication
+BR-011 | No validation for multiple password reset emails | Medium | P3 | Open | TBD | 2024-01-XX | Should show validation and prevent multiple sends | Multiple emails sent without validation | 1. Go to forgot password 2. Click send multiple times | MacBook Pro/Chrome | N/A | Rate limiting needed
+BR-012 | Reset password redirects to dashboard when logged in | High | P2 | Open | TBD | 2024-01-XX | Should open reset page regardless of login status | Redirects to dashboard when logged in | 1. Stay logged in 2. Click reset link from email | MacBook Pro/Chrome | N/A | Session handling issue
+BR-013 | Confirmation error after password reset attempt | Medium | P3 | Open | TBD | 2024-01-XX | Should allow resending confirmation | Error: Email already confirmed | 1. Click reset link without resetting 2. Try to resend confirmation | MacBook Pro/Chrome | N/A | State management issue
+BR-014 | Links lack pointer cursor on hover | Low | P4 | Open | TBD | 2024-01-XX | All clickable links should show pointer cursor | Cursor doesn't change on hover | 1. Hover over various links | MacBook Pro/Chrome | N/A | CSS styling issue
+BR-015 | Empty email shows Invalid email error | Low | P4 | Open | TBD | 2024-01-XX | Should show Email required message | Shows Invalid email instead | 1. Leave email empty 2. Fill other fields 3. Submit | MacBook Pro/Chrome | N/A | Validation message issue
+BR-016 | Spaces in fields cause generic error | Medium | P3 | Open | TBD | 2024-01-XX | Should trim whitespace or show specific validation | Generic error message | 1. Enter spaces in name/password 2. Submit form | MacBook Pro/Chrome | N/A | Input validation issue
+BR-017 | Password reset banner persists on login page | Low | P4 | Open | TBD | 2024-01-XX | Banner should disappear when navigating away | Banner remains visible | 1. Send password reset 2. Return to login page | MacBook Pro/Chrome | N/A | UI cleanup issue
+BR-018 | Name fields accept unlimited characters and special chars | High | P1 | Open | TBD | 2024-01-XX | Should have character limits and sanitize input | Accepts long text and special chars, breaks UI | 1. Enter long paragraph with special chars 2. Complete registration | MacBook Pro/Chrome | N/A | Security vulnerability - XSS/SQL injection risk
+BR-019 | Personal section allows proceeding without selections | Medium | P3 | Open | TBD | 2024-01-XX | All dropdowns should be required | Can proceed without selecting options | 1. Reach personal section 2. Leave dropdowns unselected 3. Click Next | MacBook Pro/Chrome | N/A | Form validation issue
+BR-020 | Folder name field accepts unlimited characters | High | P2 | Open | TBD | 2024-01-XX | Should have character limit | Accepts unlimited characters, distorts UI | 1. Create folder 2. Enter extremely long name 3. Save | MacBook Pro/Chrome | N/A | Input validation issue
+BR-021 | GIF preview icon opens download modal | Medium | P3 | Open | TBD | 2024-01-XX | Should open file preview | Opens download modal instead | 1. Upload GIF 2. Click eye icon | MacBook Pro/Chrome | N/A | Functionality mismatch
+BR-022 | Video/Link name fields break Resources page | High | P1 | Open | TBD | 2024-01-XX | Should have character limits and wrap text | Breaks UI, prevents access to ellipses and video playback | 1. Add video/link with long name 2. Save and return to Resources | MacBook Pro/Chrome | N/A | Critical UI breaking issue
+
+IMPROVEMENT RECOMMENDATIONS TRACKER
+===================================
+
+Category | Priority | Title | Current State | Improvement | Benefits | Implementation Effort | Status | Assigned To | Target Date
+Login Page | High | Password Visibility Toggle | Password field shows masked characters only | Add eye icon toggle to show/hide password | Better UX, reduces login errors, industry standard | Low | Open | TBD | Q1 2024
+Login Page | High | Real-time Input Validation | Validation only on form submission | Provide real-time feedback as user types | Immediate feedback, reduces errors | Medium | Open | TBD | Q1 2024
+Login Page | Medium | Enhanced Error Messages | Generic error messages | Specific, actionable error messages | Clearer guidance, reduced support tickets | Low | Open | TBD | Q2 2024
+Login Page | Low | Social Login Options | Email/password only | Add Google, Microsoft, Apple login | Faster registration, reduced password fatigue | High | Open | TBD | Q3 2024
+Sign Up Page | High | Remove Pre-filled Data | Form has pre-filled data | Start with empty fields | Prevents accidental submissions, more professional | Low | Open | TBD | Q1 2024
+Sign Up Page | High | Password Strength Indicator | No password strength feedback | Real-time password strength meter | Better security, user guidance | Medium | Open | TBD | Q1 2024
+Sign Up Page | Medium | Email Verification Indicator | No indication of email format validation | Show checkmark when valid email entered | Immediate feedback, reduced errors | Low | Open | TBD | Q2 2024
+OTP Verification | High | Auto-focus and Auto-submit | Manual focus and submission | Auto-focus on OTP field, auto-submit when 6 digits entered | Faster verification, better mobile experience | Medium | Open | TBD | Q1 2024
+OTP Verification | High | OTP Input Enhancement | Single input field | Six separate input fields for each digit | Better visual feedback, easier mobile input | Medium | Open | TBD | Q1 2024
+OTP Verification | Medium | Resend OTP Timer | Immediate resend available | Add countdown timer (e.g., "Resend in 30 seconds") | Prevents spam, better UX | Low | Open | TBD | Q2 2024
+Onboarding Flow | Medium | Progress Indicator Enhancement | Basic step indicators | Add progress percentage, estimated time | Better user orientation, clear expectations | Medium | Open | TBD | Q2 2024
+Onboarding Flow | Medium | Smart Defaults and Suggestions | Empty dropdowns | Suggest popular options, show examples | Faster completion, better guidance | High | Open | TBD | Q3 2024
+Security | High | Rate Limiting | No visible rate limiting | Implement rate limiting for login attempts, OTP requests | Prevent brute force attacks, protect accounts | Medium | Open | TBD | Q1 2024
+Security | High | Input Sanitization | Basic input handling | Sanitize all user inputs, prevent XSS/SQL injection | Critical security improvement | High | Open | TBD | Q1 2024
+Security | Medium | CAPTCHA Integration | No bot protection | Add CAPTCHA for suspicious activity | Prevent automated attacks, protect against spam | Medium | Open | TBD | Q2 2024
+Accessibility | Medium | ARIA Labels and Roles | Basic HTML structure | Add comprehensive ARIA support | Better screen reader support, WCAG compliance | High | Open | TBD | Q2 2024
+Accessibility | Medium | Keyboard Navigation | Basic tab navigation | Enhanced keyboard support | Better accessibility, power user efficiency | Medium | Open | TBD | Q2 2024
+Accessibility | Low | Color Contrast | Basic color scheme | Ensure WCAG AA compliance | Better readability, inclusive design | Low | Open | TBD | Q3 2024
+Performance | Medium | Image Optimization | Basic image loading | WebP format support, lazy loading, responsive images | Faster page loads, better mobile experience | Medium | Open | TBD | Q2 2024
+Performance | Medium | Code Splitting | Single bundle | Split code by routes | Faster initial load, better caching | High | Open | TBD | Q3 2024
+UX Enhancements | Low | Micro-interactions | Static interface | Add subtle animations | Better feedback, modern feel | Medium | Open | TBD | Q3 2024
+UX Enhancements | Medium | Loading States | Basic loading | Skeleton screens and progress indicators | Better perceived performance, user feedback | Low | Open | TBD | Q2 2024
+Mobile Responsiveness | High | Touch Optimization | Basic mobile support | Larger touch targets, swipe gestures | Better mobile experience, easier navigation | Medium | Open | TBD | Q1 2024
+Mobile Responsiveness | Medium | Viewport Optimization | Basic responsive design | Better viewport handling, orientation support | Better mobile display, consistent experience | Medium | Open | TBD | Q2 2024
+Error Handling | High | Comprehensive Error Messages | Generic errors | Specific, actionable error messages | Better user guidance, reduced support tickets | Low | Open | TBD | Q1 2024
+Error Handling | Medium | Error Prevention | Reactive error handling | Proactive error prevention | Fewer errors, better UX | Medium | Open | TBD | Q2 2024
+
+SUMMARY DASHBOARD
+=================
+
+Total Bugs: 22
+- Critical/High Severity: 8 bugs (36%)
+- Medium Severity: 8 bugs (36%)
+- Low Severity: 6 bugs (28%)
+
+Total Improvements: 25
+- High Priority: 8 improvements (32%)
+- Medium Priority: 12 improvements (48%)
+- Low Priority: 5 improvements (20%)
+
+Key Areas of Concern:
+1. Security vulnerabilities (XSS/SQL injection potential)
+2. Input validation issues (character limits, required fields)
+3. UI/UX problems (broken layouts, missing CSS)
+4. Session management issues
+5. File upload functionality problems
+
+Next Actions:
+1. Address all High/Critical severity bugs immediately
+2. Implement input validation and sanitization
+3. Fix CSS issues and UI breaking problems
+4. Improve session management
+5. Enhance mobile responsiveness
+
+Success Metrics:
+- Bug resolution rate: Target 90% within 30 days
+- User satisfaction improvement: Target 20% increase
+- Security score: Target 95%+ security rating
+- Mobile performance: Target 90+ PageSpeed score
